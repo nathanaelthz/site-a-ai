@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Açaiteria Mãe e Filho | Cardápio Digital</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <header class="hero" style="background: url('https://img.cdndsgni.com/preview/10022519.jpg') center/cover;">
+    </header>
+        <div class="overlay">
+            <h1>Açaiteria Mãe e Filho</h1>
+            <p>O melhor açaí de Senador Canedo na palma da sua mão.</p>
+            <a href="#cardapio" class="btn-main">Fazer Pedido <i class="fas fa-shopping-basket"></i></a>
+        </div>
+    </header>
+
+    <nav class="categories">
+        <button class="cat-btn active" onclick="filtrar('todos')">Todos</button>
+        <button class="cat-btn" onclick="filtrar('tradicional')">Tradicional</button>
+        <button class="cat-btn" onclick="filtrar('especial')">Especiais</button>
+        <button class="cat-btn" onclick="filtrar('bebidas')">Bebidas</button>
+    </nav>
+
+    <main class="container" id="cardapio">
+        <div class="grid-produtos" id="lista-produtos">
+            </div>
+    </main>
+
+    <div class="cart-summary" id="cart-summary" onclick="toggleCart()">
+        <div class="cart-info">
+            <i class="fas fa-shopping-cart"></i>
+            <span id="cart-count">0</span> itens
+        </div>
+        <div class="cart-total">
+            R$ <span id="cart-total-value">0.00</span>
+        </div>
+    </div>
+
+    <div class="modal" id="modal-produto">
+        <div class="modal-content">
+            <span class="close" onclick="fecharModal()">&times;</span>
+            <div id="modal-detalhes">
+                </div>
+            
+            <div class="custom-section">
+                <h3>Escolha o Tamanho</h3>
+                <div class="options" id="opcoes-tamanho">
+                    <label><input type="radio" name="tamanho" value="12" data-label="300ml" checked> 300ml - R$ 12,00</label>
+                    <label><input type="radio" name="tamanho" value="18" data-label="500ml"> 500ml - R$ 18,00</label>
+                    <label><input type="radio" name="tamanho" value="25" data-label="700ml"> 700ml - R$ 25,00</label>
+                </div>
+            </div>
+
+            <div class="custom-section">
+                <h3>Complementos (Grátis)</h3>
+                <div class="options-grid">
+                    <label><input type="checkbox" value="Granola"> Granola</label>
+                    <label><input type="checkbox" value="Leite em Pó"> Leite em Pó</label>
+                    <label><input type="checkbox" value="Banana"> Banana</label>
+                    <label><input type="checkbox" value="Leite Condensado"> Leite Condensado</label>
+                    <label><input type="checkbox" value="Paçoca"> Paçoca</label>
+                    <label><input type="checkbox" value="Mel"> Mel</label>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <div class="qtd-control">
+                    <button onclick="alterarQtd(-1)">-</button>
+                    <span id="qtd-modal">1</span>
+                    <button onclick="alterarQtd(1)">+</button>
+                </div>
+                <button class="btn-add-cart" id="btn-confirmar-add">Adicionar R$ 0.00</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="modal-carrinho">
+        <div class="modal-content">
+            <span class="close" onclick="toggleCart()">&times;</span>
+            <h2>Seu Pedido</h2>
+            <div id="itens-carrinho"></div>
+            <div class="cart-footer">
+                <div class="total-row">
+                    <span>Total:</span>
+                    <span id="total-carrinho">R$ 0.00</span>
+                </div>
+                <button class="btn-whatsapp" onclick="enviarWhatsapp()">
+                    <i class="fab fa-whatsapp"></i> Finalizar Pedido
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
